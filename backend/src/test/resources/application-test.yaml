@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    # 테스트 전용 PostgreSQL DB 사용
+    url: jdbc:postgresql://localhost:5432/pihae_itda_test
+
+  jpa:
+    # 웹 요청까지 영속성 컨텍스트를 유지하지 않음
+    open-in-view: false

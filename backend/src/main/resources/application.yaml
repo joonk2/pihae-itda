@@ -1,0 +1,57 @@
+
+spring:
+
+  # 프로젝트 루트의 .env 파일을 설정 파일로 불러오기
+  config:
+    import: optional:file:../.env[.properties]
+
+  # Spring Boot 애플리케이션 기본 설정
+  application:
+    name: pihae-itda  # 애플리케이션 이름
+
+  # PostgreSQL 데이터베이스 연결 설정
+  datasource:
+    # DB 접속 주소
+    # localhost: 내 컴퓨터
+    # 5432: PostgreSQL 기본 포트
+    # DB_NAME: 환경변수에 저장된 데이터베이스 이름
+    # pihae_itda: DB_NAME이 없을 때 사용할 기본값
+    url: jdbc:postgresql://localhost:5432/${DB_NAME:pihae_itda}
+
+    # 데이터베이스 사용자 계정
+    username: ${DB_USERNAME}
+
+    # 데이터베이스 비밀번호
+    password: ${DB_PASSWORD}
+
+  # JPA(Java Persistence API) 설정
+  # Java 객체(Entity)를 DB 테이블과 연결해 주는 기술
+  jpa:
+    hibernate:
+      # Entity와 DB 테이블 구조가 일치하는지 검사
+      # validate: 검사만 수행하며 테이블을 생성하거나 수정하지 않음
+      ddl-auto: validate
+
+    # JPA가 실행하는 SQL을 콘솔에 출력
+    show-sql: true
+
+    properties:
+      hibernate:
+        # 출력되는 SQL을 읽기 쉽게 정렬
+        format_sql: true
+
+  # Flyway: DB 테이블 생성 및 변경 이력을 관리하는 도구
+  flyway:
+    # Spring Boot 실행 시 DB 마이그레이션 수행
+    enabled: true
+
+    # 프로젝트 루트의 database/migration 경로 참조
+    # backend 디렉터리에서 실행하는 경우 기준
+    locations: filesystem:../database/migration
+
+
+# JWT 인증설정
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION}
+  issuer: ${JWT_ISSUER}
