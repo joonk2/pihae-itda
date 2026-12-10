@@ -1,0 +1,10 @@
+# 환경변수
+.env
+
+# IDE
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+**/build/
