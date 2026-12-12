@@ -1,20 +1,19 @@
 package bokumongo.kb_bridge.domain.auth.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 
 /**
- * 현장조사자 Mock 로그인 요청 DTO
+ * 조사자 로그인 요청 데이터
  */
 public record LoginRequest(
 
-        @NotBlank(message = "소속 기관을 입력해주세요.")
-        @Size(max = 100)
-        String organization,
+    // 로그인 아이디
+    @NotBlank
+    String loginId,
 
-        @NotBlank(message = "조사자 식별번호를 입력해주세요.")
-        @Size(max = 50)
-        String employeeNo
+    // 비밀번호
+    @NotBlank
+    String password
 
 ) {
 }

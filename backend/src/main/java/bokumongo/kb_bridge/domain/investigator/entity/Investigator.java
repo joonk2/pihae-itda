@@ -1,37 +1,28 @@
 package bokumongo.kb_bridge.domain.investigator.entity;
 
-import bokumongo.kb_bridge.global.entity.BaseTimeEntity;
-
 import jakarta.persistence.*;
-
+import java.time.Instant;
 import java.util.UUID;
 
 /**
- * 현장조사자 Entity
- *
- * 현장조사자의 기본 정보와 계정 상태를 관리한다.
- * 생성 및 수정 시각은 BaseTimeEntity에서 관리한다.
+ * 사전 등록된 현장조사자의 계정 및 소속 정보 관리
  */
 @Entity
-@Table(
-        name = "investigators",
-        uniqueConstraints = {
-                @UniqueConstraint(
-                        name = "uk_investigator_organization_employee_no",
-                        columnNames = {"organization", "employee_no"}
-                )
-        }
-)
-public class Investigator extends BaseTimeEntity {
+@Table(name = "investigators")
+public class Investigator {
 
-    // 현장조사자 고유 식별자 (UUID 자동 생성)
+    // 조사자 고유 식별자
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    // 기관 내 조사자 식별번호
-    @Column(name = "employee_no", nullable = false, length = 50)
-    private String employeeNo;
+    // 로그인 아이디
+    @Column(nullable = false, unique = true, length = 50)
+    private String loginId;
+
+    // BCrypt 해시 비밀번호
+    @Column(nullable = false, length = 255)
+    private String password;
 
     // 조사자 이름
     @Column(nullable = false, length = 100)
@@ -45,56 +36,36 @@ public class Investigator extends BaseTimeEntity {
     @Column(nullable = false, length = 20)
     private String role;
 
-    // 계정 활성화 여부
+    // 계정 활성 여부
     @Column(nullable = false)
-    private boolean active = true;
+    private boolean active;
 
-    /**
-     * JPA에서 사용하는 기본 생성자
-     */
+    // 생성 일시
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt;
+
+    // 수정 일시
+    @Column(nullable = false)
+    private Instant updatedAt;
+
+
+
+
+
+    // ------------- JPA 기본 생성자 --------------
     protected Investigator() {
-    }
-
-    /**
-     * 현장조사자 생성
-     *
-     * @param employeeNo 기관 내 조사자 식별번호
-     * @param name 조사자 이름
-     * @param organization 소속 기관
-     * @param role 사용자 권한
-     */
-    public Investigator(
-            String employeeNo,
-            String name,
-            String organization,
-            String role
-    ) {
-        this.employeeNo = employeeNo;
-        this.name = name;
-        this.organization = organization;
-        this.role = role;
-    }
-
-    /**
-     * 조사자 계정 활성화
-     */
-    public void activate() {
-        this.active = true;
-    }
-
-    /**
-     * 조사자 계정 비활성화
-     */
-    public void deactivate() {
-        this.active = false;
     }
 
     public UUID getId() {
         return id;
     }
 
-    public String getEmployeeNo() {
-        return employeeNo;
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public String getPassword() {
+        return password;
     }
 
     public String getName() {
